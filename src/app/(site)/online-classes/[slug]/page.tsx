@@ -41,7 +41,7 @@ export default async function LessonPage({ params }: Props) {
   const keys = await getPublishedPageKeys()
   const trail = breadcrumbTrail(keys, 'onlineClasses', { label: lesson.title })
   return (
-    <>
+    <div className="mg-container mg-child-page">
       <Breadcrumbs trail={trail} />
       <JsonLdScript
         data={breadcrumbJsonLd(trail, getServerEnv().NEXT_PUBLIC_SITE_URL, childPath('lessons', lesson.slug))}
@@ -55,6 +55,6 @@ export default async function LessonPage({ params }: Props) {
         ) : null}
         <RichTextView data={lesson.body} />
       </article>
-    </>
+    </div>
   )
 }

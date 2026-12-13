@@ -41,7 +41,7 @@ export default async function ParashaItemPage({ params }: Props) {
   const keys = await getPublishedPageKeys()
   const trail = breadcrumbTrail(keys, 'parasha', { label: parasha.name })
   return (
-    <>
+    <div className="mg-container mg-child-page">
       <Breadcrumbs trail={trail} />
       <JsonLdScript
         data={breadcrumbJsonLd(
@@ -57,6 +57,6 @@ export default async function ParashaItemPage({ params }: Props) {
         </p>
         <RichTextView data={parasha.body} />
       </article>
-    </>
+    </div>
   )
 }

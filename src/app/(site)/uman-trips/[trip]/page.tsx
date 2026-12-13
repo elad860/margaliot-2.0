@@ -60,10 +60,10 @@ export default async function TripPage({ params }: Props) {
   })
   const trail = breadcrumbTrail(keys, 'umanTrips', { label: trip.title })
   return (
-    <>
+    <div className="mg-container mg-child-page">
       <Breadcrumbs trail={trail} />
       <JsonLdScript data={breadcrumbJsonLd(trail, siteUrl, path)} />
       <TripDetails trip={trip} titleAs="h1" url={absoluteUrl(siteUrl, canonical)} />
-    </>
+    </div>
   )
 }

@@ -1,5 +1,5 @@
 import { JsonLdScript } from '@/components/seo/JsonLdScript'
-import { PLACEHOLDER } from '@/config/placeholder'
+import { NO_TRIP_MESSAGE } from '@/config/approved-copy'
 import { SITE_NAME } from '@/lib/seo/metadata'
 import { touristTripJsonLd } from '@/lib/seo/json-ld'
 import { getServerEnv } from '@/lib/env'
@@ -82,11 +82,11 @@ export function TripDetails({
   )
 }
 
-/** /next-trip with no published trip selected (OPEN-DECISIONS #9): neutral, placeholder only. */
+/** /next-trip with no published trip selected (OPEN-DECISIONS #9, approved 2026-12-13). */
 export function NoTripState() {
   return (
-    <section data-state="no-trip">
-      <p>{PLACEHOLDER}</p>
+    <section data-state="no-trip" className="mg-empty-state">
+      <p>{NO_TRIP_MESSAGE}</p>
     </section>
   )
 }

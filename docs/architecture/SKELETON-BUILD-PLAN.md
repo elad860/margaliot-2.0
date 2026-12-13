@@ -171,6 +171,8 @@
 
 ---
 
+> **Status 2026-12-13 (Phase 1 basic look):** T21–T27 and T36 are built from the Phase 1 tokens: UI primitives (Container, ButtonLink, Icon, Wordmark), styled page frame and breadcrumbs, sticky header with desktop disclosure dropdowns, mobile menu sheet, footer, floating WhatsApp button (hidden without a number) and 404 pages. Not done yet: the official logo (D6 — a text wordmark stands in), self-hosted fonts (T20, Phase 2), and the mobile StickyCTA (waits for the registration destination, OPEN-DECISIONS #4). Covered by e2e + axe tests at 390px and 1280px.
+
 ## Stage 2: Visual shell (gate G2; blocked until the visual direction and Design System are approved)
 
 ### T20 Apply approved tokens and fonts

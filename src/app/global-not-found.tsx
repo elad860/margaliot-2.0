@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { SkipLink } from '@/components/layout/SkipLink'
-import { PLACEHOLDER } from '@/config/placeholder'
+import { Wordmark } from '@/components/ui/Wordmark'
 import '@/styles/theme.css'
 
 export const metadata: Metadata = {
@@ -19,9 +19,10 @@ export default function GlobalNotFound() {
     <html lang="he" dir="rtl">
       <body>
         <SkipLink />
-        <main id="main" tabIndex={-1}>
-          <h1>הדף לא נמצא</h1>
-          <p>{PLACEHOLDER}</p>
+        <main id="main" tabIndex={-1} className="mg-container mg-not-found">
+          <Wordmark />
+          <h1 className="mg-page__title">הדף לא נמצא</h1>
+          <p className="mg-page__lead">ייתכן שהכתובת השתנתה או שהעמוד עוד לא פורסם.</p>
         </main>
       </body>
     </html>
