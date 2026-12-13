@@ -4,6 +4,7 @@
  */
 import { expect, test } from '@playwright/test'
 
+import { HOME_DEFAULT_HEADING, NO_TRIP_MESSAGE } from '../../src/config/approved-copy'
 import { SITE_MAP, pathFor, type SystemPageKey } from '../../src/config/site-map'
 
 import {
@@ -21,6 +22,9 @@ import {
 } from './helpers'
 
 test.describe.configure({ mode: 'serial' })
+
+/** The project runs at 390px; header tests that need the desktop navigation switch to this size. */
+const DESKTOP = { width: 1280, height: 800 }
 
 const ALL_PATHS = SITE_MAP.map(pathFor)
 const PREVIEW_SECRET = process.env.E2E_PREVIEW_SECRET!
@@ -93,6 +97,7 @@ test.describe('2. some pages published: drafts never leak', () => {
   })
 
   test('header, footer and home list only published pages', async ({ page }) => {
+    await page.setViewportSize(DESKTOP)
     await page.goto('/')
     const nav = page.locator('nav[aria-label="ראשי"]')
     await expect(nav.getByRole('link')).toHaveText(['ערבי נשים'])
@@ -166,13 +171,15 @@ test.describe('4. all pages published', () => {
       await expect(page.locator('html')).toHaveAttribute('lang', 'he')
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
       await expect(page.locator('h1'), path).toHaveCount(1)
-      await expect(page.locator('h1')).toHaveText(entry.name)
+      // Home shows its hero heading (default: the logo tagline) instead of the registry name.
+      await expect(page.locator('h1')).toHaveText(entry.key === 'home' ? HOME_DEFAULT_HEADING : entry.name)
       await expect(page.locator('main#main')).toHaveCount(1)
       await expectNoAxeViolations(page)
     }
   })
 
   test('the header follows the approved order and shows the CTA', async ({ page }) => {
+    await page.setViewportSize(DESKTOP)
     await page.goto('/about')
     const nav = page.locator('nav[aria-label="ראשי"] > ul > li')
     await expect(nav).toHaveCount(5)
@@ -183,6 +190,36 @@ test.describe('4. all pages published', () => {
     await expect(page.getByRole('link', { name: 'למסע הקרוב' })).toHaveAttribute('href', '/next-trip')
   })
 
+  test('desktop groups open as disclosures; Esc closes and returns focus', async ({ page }) => {
+    await page.setViewportSize(DESKTOP)
+    await page.goto('/about')
+    const nav = page.locator('nav[aria-label="ראשי"]')
+    const group = nav.getByRole('button', { name: 'מסעות', exact: true })
+    await expect(group).toHaveAttribute('aria-expanded', 'false')
+    await group.click()
+    await expect(group).toHaveAttribute('aria-expanded', 'true')
+    await expect(nav.getByRole('link', { name: 'מסעות לאומן' })).toBeVisible()
+    await expectNoAxeViolations(page)
+    await page.keyboard.press('Escape')
+    await expect(group).toHaveAttribute('aria-expanded', 'false')
+    await expect(group).toBeFocused()
+  })
+
+  test('the mobile menu opens as a dialog, traps nothing outside, and closes with Esc', async ({ page }) => {
+    await page.goto('/about')
+    await expect(page.locator('nav[aria-label="ראשי"]')).toBeHidden()
+    const open = page.getByRole('button', { name: 'פתיחת התפריט' })
+    await open.click()
+    const dialog = page.getByRole('dialog', { name: 'תפריט' })
+    await expect(dialog).toBeVisible()
+    await dialog.getByRole('button', { name: 'פעילויות' }).click()
+    await expect(dialog.getByRole('link', { name: 'ערבי נשים' })).toBeVisible()
+    await expectNoAxeViolations(page)
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+    await expect(open).toBeFocused()
+  })
+
   test('with empty site settings no contact or social elements render', async ({ page }) => {
     await page.goto('/contact')
     await expect(page.locator('footer address')).toHaveCount(0)
@@ -190,12 +227,12 @@ test.describe('4. all pages published', () => {
     await expect(page.locator('a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"]')).toHaveCount(0)
   })
 
-  test('/next-trip with no trip selected shows only the neutral placeholder, no registration', async ({
+  test('/next-trip with no trip selected shows the approved empty state, no registration', async ({
     page,
   }) => {
     await page.goto('/next-trip')
-    await expect(page.locator('[data-state="no-trip"]')).toHaveText('[תוכן יתווסף]')
-    await expect(page.getByRole('button')).toHaveCount(0)
+    await expect(page.locator('[data-state="no-trip"]')).toHaveText(NO_TRIP_MESSAGE)
+    await expect(page.locator('main').getByRole('button')).toHaveCount(0)
     await expect(page.getByText(/הרשמה|להרשמה|אזל/)).toHaveCount(0)
   })
 

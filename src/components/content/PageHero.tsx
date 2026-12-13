@@ -1,7 +1,7 @@
 import type { Page } from '@/payload-types'
 
 /**
- * Page intro below the h1 (unstyled stub, T14). The visual Hero comes in T28.
+ * Page intro under the h1 (styled in T22; the full visual Hero block is T28).
  * Renders nothing when the hero is empty.
  */
 export function PageHero({ hero }: { hero: Page['hero'] }) {
@@ -9,9 +9,9 @@ export function PageHero({ hero }: { hero: Page['hero'] }) {
   const subheading = hero?.subheading?.trim()
   if (!heading && !subheading) return null
   return (
-    <div data-region="hero">
-      {heading ? <p>{heading}</p> : null}
-      {subheading ? <p>{subheading}</p> : null}
+    <div data-region="hero" className="mg-page__intro">
+      {heading ? <p className="mg-page__kicker">{heading}</p> : null}
+      {subheading ? <p className="mg-page__lead">{subheading}</p> : null}
     </div>
   )
 }

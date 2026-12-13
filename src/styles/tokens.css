@@ -175,6 +175,22 @@
   --mg-ease-standard: var(--mg-curve-standard);
   --mg-ease-exit: var(--mg-curve-exit);
 
+  /* Site shell (T22–T27) */
+  --mg-header-block-size: 4rem; /* 64px bar on mobile */
+  --mg-header-block-size-wide: 5rem; /* 80px on desktop, shrinks to the mobile size on scroll */
+  --mg-dropdown-inline-size: 20rem; /* desktop group panel */
+  --mg-mobile-menu-inline-size: 26rem; /* mobile menu sheet, full width below this */
+  --mg-floating-size: 3.5rem; /* floating WhatsApp button */
+  --mg-mark-size: 1.375rem; /* the diamond mark beside the wordmark */
+  --mg-icon-size: 1.5rem;
+  --mg-icon-size-sm: 1rem;
+  --mg-wordmark-size: var(--mg-size-text-xl);
+  --mg-tagline-size: 0.8125rem; /* 13px, the logo tagline under the wordmark */
+  --mg-footer-column-min: 11rem;
+  --mg-underline-offset: 0.35em;
+  --mg-underline-thickness: 2px; /* current-page marker under nav items */
+  --mg-rule-thick: 2px; /* accent rule on sub-items */
+
   /* Stacking */
   --mg-z-header: 100;
   --mg-z-floating: 200;
